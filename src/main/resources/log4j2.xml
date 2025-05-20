@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="30">
+    <Properties>
+        <!-- 日志文件存放目录 -->
+        <Property name="LOG_HOME">./logs</Property>
+        <Property name="CONSOLE_LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%15.15t] %clr{%5p} (%clr{%40.40F:%4.4L}{cyan}) |%clr{%X{X-B3-TraceId}}{magenta}| : %msg%xEx%n </Property>
+        <Property name="FILE_LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%15.15t] %5p (%40.40F:%4.4L) |%X{X-B3-TraceId}| : %msg%xEx%n </Property>
+    </Properties>
+
+    <Appenders>
+        <!-- 控制台输出日志 -->
+        <Console name="Console" target="SYSTEM_OUT" follow="true">
+            <PatternLayout pattern="${sys:CONSOLE_LOG_PATTERN}"/>
+        </Console>
+        <Rewrite name="rewrite">
+            <DataMaskingRewritePolicy/>
+            <AppenderRef ref="Console"/>
+        </Rewrite>
+
+        <!-- Catalina日志 -->
+        <RollingFile name="Catalina" fileName="${LOG_HOME}/catalina/catalina.log"
+                     filePattern="${LOG_HOME}/catalina/catalina-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="${sys:FILE_LOG_PATTERN}"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy modulate="true"/>
+                <SizeBasedTriggeringPolicy size="1024 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="100">
+                <Delete basePath="${LOG_HOME}/catalina/" maxDepth="1">
+                    <IfFileName glob="catalina-*.log.gz"/>
+                    <IfLastModified age="${sys:LOG_MAX_HISTORY:-365}d"/>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <logger name="org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver" level="DEBUG"/>
+        <logger name="huoli_trace" level="DEBUG" additivity="false" />
+
+        <Root level="DEBUG">
+            <AppenderRef ref="Console"/>
+            <!--<AppenderRef ref="Catalina"/>-->
+         <!--   <AppenderRef ref="rewrite"/>-->
+        </Root>
+    </Loggers>
+</Configuration>

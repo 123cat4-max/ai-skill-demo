@@ -1,0 +1,32 @@
+-- 创建数据库
+CREATE DATABASE IF NOT EXISTS user_management DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- 使用数据库
+USE user_management;
+
+-- 创建用户表
+CREATE TABLE IF NOT EXISTS user (
+    id BIGINT NOT NULL AUTO_INCREMENT COMMENT '用户ID',
+    user_name VARCHAR(50) NOT NULL COMMENT '用户姓名',
+    id_number VARCHAR(18) NOT NULL COMMENT '证件号',
+    phone VARCHAR(20) COMMENT '联系方式',
+    email VARCHAR(100) COMMENT '邮箱',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (id),
+    UNIQUE KEY (id_number),
+    INDEX idx_phone (phone),
+    INDEX idx_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户信息表';
+
+-- 创建名单表
+CREATE TABLE IF NOT EXISTS user_list (
+    id BIGINT NOT NULL AUTO_INCREMENT COMMENT '名单ID',
+    user_id BIGINT NOT NULL COMMENT '用户ID',
+    is_blacklist TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否为黑名单用户(0-否,1-是)',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (id),
+    UNIQUE KEY (user_id),
+    CONSTRAINT fk_user_list_user FOREIGN KEY (user_id) REFERENCES user (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户名单表';

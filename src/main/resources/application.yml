@@ -1,0 +1,20 @@
+server:
+  port: 8094
+spring:
+  datasource:
+    # 主数据源
+    test-ticket:
+      url: jdbc:mysql://localhost:3306/flight_ticket_db?serverTimezone=UTC&characterEncoding=utf8
+      username: root
+      password: 12345678
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      type: com.alibaba.druid.pool.DruidDataSource
+      druid:
+        initial-size: 5
+        min-idle: 5
+        max-active: 20
+        test-on-borrow: true
+
+#mybatis:
+#  configuration:
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

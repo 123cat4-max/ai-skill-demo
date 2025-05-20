@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.myproject.mapper.ticket.RefundMapper">
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.example.myproject.domain.ticket.Refund">
+        <id property="id" column="id"/>
+        <result property="isVoluntary" column="is_voluntary"/>
+        <result property="orderNo" column="order_no"/>
+        <result property="status" column="status"/>
+        <result property="refundFee" column="refund_fee"/>
+        <result property="expectedRefundAmount" column="expected_refund_amount"/>
+        <result property="actualRefundAmount" column="actual_refund_amount"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id,is_voluntary, order_no, status, refund_fee,
+            expected_refund_amount, actual_refund_amount, create_time, update_time
+    </sql>
+
+</mapper>
