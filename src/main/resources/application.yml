@@ -2,7 +2,7 @@ server:
   port: 8094
 ai:
   deepseek:
-    api-key: sk-48a482e0691848cf8ab6800ec715bb67  # 从环境变量读取
+    api-key: sk-48a482e  # 从环境变量读取
     base-url: https://api.deepseek.com
     model: deepseek-chat
     temperature: 0.3
